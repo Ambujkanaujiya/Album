@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jisko Jo Bhi Milta Hai</title>
+<style>body{margin:0;background:#121212;font-family:sans-serif}
+#p{position:relative;width:min(100vw,60.7vh);margin:auto;container-type:inline-size}img{width:100%;display:block}
+button{position:absolute;border:0;padding:0;background:transparent;width:13cqw;height:13cqw;transform:translate(-50%,-50%);cursor:pointer;color:#fff;font-size:7cqw}
+#s{position:absolute;left:5.8%;width:88.4%;top:79.5%;height:3%;margin:0;accent-color:#fff}
+span{position:absolute;top:83%;color:#aaa;font-size:3.5cqw}</style>
+<div id="p"><img src="cover.jpg" alt="Music player">
+<input id="s" type="range" min="0" max="101" step="0.1" value="0" aria-label="Seek">
+<span id="c" style="left:5%">00:00</span><span id="d" style="right:5%">01:41</span>
+<button id="play" aria-label="Play or pause" style="left:50%;top:93.8%;width:15.4cqw;height:15.4cqw;border-radius:50%;background:#fff;color:#121212">▶</button>
+<button id="back" aria-label="Back 10 seconds" style="left:32.1%;top:93.8%"></button>
+<button id="next" aria-label="Forward 10 seconds" style="left:68%;top:93.8%"></button>
+<button id="loop" aria-label="Repeat" style="left:85.9%;top:93.8%;border-bottom:3px solid transparent"></button>
+<button id="like" aria-label="Like" style="left:90.8%;top:72.9%;color:#ff4d6d"></button>
+</div><audio id="a" preload="auto" src="song.m4a"></audio>
+<script>
+const $=i=>document.getElementById(i),a=$('a'),s=$('s'),f=t=>[t/60,t%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+$('play').onclick=()=>a.paused?a.play():a.pause();
+a.onplay=()=>$('play').textContent='❚❚';a.onpause=()=>$('play').textContent='▶';
+a.onloadedmetadata=()=>{s.max=a.duration;$('d').textContent=f(a.duration)};
+a.ontimeupdate=()=>{s.value=a.currentTime;$('c').textContent=f(a.currentTime)};
+s.oninput=()=>a.currentTime=s.value;
+$('back').onclick=()=>a.currentTime=Math.max(0,a.currentTime-10);
+$('next').onclick=()=>a.currentTime=Math.min(a.duration,a.currentTime+10);
+$('loop').onclick=e=>{a.loop=!a.loop;e.target.style.borderBottomColor=a.loop?'#1db954':'transparent'};
+$('like').onclick=e=>e.target.textContent=e.target.textContent?'':'♥';
+</script>
